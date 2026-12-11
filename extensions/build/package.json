@@ -1,0 +1,85 @@
+{
+  "name": "mrs-build",
+  "displayName": "MRS Build",
+  "version": "0.1.0",
+  "publisher": "mrs-local",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "main": "./extension.js",
+  "extensionDependencies": [
+    "mrs-local.mrs-project"
+  ],
+  "activationEvents": [
+    "onCommand:mrsBuild.getArtifact",
+    "onTaskType:mrs-build"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "mrsBuild.build",
+        "title": "Build",
+        "category": "MRS"
+      },
+      {
+        "command": "mrsBuild.clean",
+        "title": "Clean",
+        "category": "MRS"
+      },
+      {
+        "command": "mrsBuild.rebuild",
+        "title": "Rebuild",
+        "category": "MRS"
+      },
+      {
+        "command": "mrsBuild.buildSolution",
+        "title": "Build Solution",
+        "category": "MRS"
+      },
+      {
+        "command": "mrsBuild.exportCmake",
+        "title": "Export CMake Project",
+        "category": "MRS"
+      }
+    ],
+    "taskDefinitions": [
+      {
+        "required": [
+          "action"
+        ],
+        "type": "mrs-build",
+        "properties": {
+          "configuration": {
+            "type": "string"
+          },
+          "root": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string"
+          }
+        }
+      }
+    ],
+    "problemMatchers": [
+      {
+        "owner": "mrs-gcc",
+        "name": "mrs-gcc",
+        "pattern": {
+          "message": 5,
+          "file": 1,
+          "column": 3,
+          "line": 2,
+          "severity": 4,
+          "regexp": "^(.+?):(\\d+)(?::(\\d+))?:\\s+(fatal error|error|warning|note):\\s+(.*)$"
+        },
+        "fileLocation": "absolute"
+      }
+    ]
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  }
+}

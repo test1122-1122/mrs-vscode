@@ -1,0 +1,274 @@
+{
+  "name": "mrs-probe",
+  "displayName": "MRS Flash & Debug",
+  "description": "Program and debug WCH microcontrollers with MounRiver Studio 3 tools.",
+  "version": "0.1.0",
+  "publisher": "mrs-local",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Debuggers"
+  ],
+  "main": "./extension.js",
+  "extensionKind": [
+    "workspace"
+  ],
+  "activationEvents": [
+    "onDebugResolve:mrs-probe",
+    "onDebugDynamicConfigurations:mrs-probe"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "mrsProbe.selectFirmware",
+        "title": "Select Firmware",
+        "category": "MRS Flash & Debug"
+      },
+      {
+        "command": "mrsProbe.useProjectFirmware",
+        "title": "Use Project Firmware",
+        "category": "MRS Flash & Debug"
+      },
+      {
+        "command": "mrsProbe.selectTarget",
+        "title": "Select Target",
+        "category": "MRS Flash & Debug"
+      },
+      {
+        "command": "mrsProbe.selectProbe",
+        "title": "Select Probe Mode",
+        "category": "MRS Flash & Debug"
+      },
+      {
+        "command": "mrsProbe.flash",
+        "title": "Flash and Verify",
+        "category": "MRS Flash & Debug"
+      },
+      {
+        "command": "mrsProbe.verify",
+        "title": "Verify Flash",
+        "category": "MRS Flash & Debug"
+      },
+      {
+        "command": "mrsProbe.launch",
+        "title": "Launch Debugger",
+        "category": "MRS Flash & Debug"
+      },
+      {
+        "command": "mrsProbe.attach",
+        "title": "Attach Debugger",
+        "category": "MRS Flash & Debug"
+      },
+      {
+        "command": "mrsProbe.cancel",
+        "title": "Cancel Operation",
+        "category": "MRS Flash & Debug"
+      },
+      {
+        "command": "mrsProbe.showLog",
+        "title": "Show OpenOCD Log",
+        "category": "MRS Flash & Debug"
+      }
+    ],
+    "views": {
+      "debug": [
+        {
+          "id": "mrsProbe.status",
+          "name": "MRS Flash & Debug"
+        }
+      ]
+    },
+    "debuggers": [
+      {
+        "type": "mrs-probe",
+        "label": "MRS Flash & Debug",
+        "configurationAttributes": {
+          "launch": {
+            "properties": {
+              "executable": {
+                "type": "string",
+                "description": "ELF path. Defaults to the selected or current project firmware."
+              },
+              "architecture": {
+                "type": "string",
+                "enum": [
+                  "riscv",
+                  "arm"
+                ]
+              },
+              "configFile": {
+                "type": "string",
+                "description": "Override the target’s OpenOCD configuration file."
+              },
+              "gdbPath": {
+                "type": "string",
+                "description": "Override the GNU GDB executable."
+              },
+              "runToEntryPoint": {
+                "type": "string",
+                "description": "Launch only. Stop at this symbol after programming."
+              },
+              "svdFile": {
+                "type": "string",
+                "description": "SVD file for the peripheral viewer. Defaults to the active project chip’s MRS SDK SVD."
+              },
+              "gdbTarget": {
+                "type": "string",
+                "description": "External GDB server endpoint (host:port or [IPv6]:port). Omitting it uses the local WCH OpenOCD server."
+              },
+              "gdbPort": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 65535,
+                "description": "Local OpenOCD GDB port. For a multi-core target, specify the intended core port."
+              },
+              "download": {
+                "type": "boolean",
+                "default": false,
+                "description": "Explicitly download the ELF over GDB MI during an external server launch."
+              }
+            }
+          },
+          "attach": {
+            "properties": {
+              "executable": {
+                "type": "string",
+                "description": "ELF path. Defaults to the selected or current project firmware."
+              },
+              "architecture": {
+                "type": "string",
+                "enum": [
+                  "riscv",
+                  "arm"
+                ]
+              },
+              "configFile": {
+                "type": "string",
+                "description": "Override the target’s OpenOCD configuration file."
+              },
+              "gdbPath": {
+                "type": "string",
+                "description": "Override the GNU GDB executable."
+              },
+              "runToEntryPoint": {
+                "type": "string",
+                "description": "Launch only. Stop at this symbol after programming."
+              },
+              "svdFile": {
+                "type": "string",
+                "description": "SVD file for the peripheral viewer. Defaults to the active project chip’s MRS SDK SVD."
+              },
+              "gdbTarget": {
+                "type": "string",
+                "description": "External GDB server endpoint (host:port or [IPv6]:port). Omitting it uses the local WCH OpenOCD server."
+              },
+              "gdbPort": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 65535,
+                "description": "Local OpenOCD GDB port. For a multi-core target, specify the intended core port."
+              }
+            }
+          }
+        },
+        "initialConfigurations": [
+          {
+            "type": "mrs-probe",
+            "request": "launch",
+            "name": "MRS: Launch"
+          },
+          {
+            "type": "mrs-probe",
+            "request": "attach",
+            "name": "MRS: Attach"
+          }
+        ],
+        "configurationSnippets": [
+          {
+            "label": "MRS: launch",
+            "body": {
+              "type": "mrs-probe",
+              "request": "launch",
+              "name": "MRS: launch"
+            }
+          },
+          {
+            "label": "MRS: attach",
+            "body": {
+              "type": "mrs-probe",
+              "request": "attach",
+              "name": "MRS: attach"
+            }
+          },
+          {
+            "label": "MRS: External GDB launch",
+            "body": {
+              "type": "mrs-probe",
+              "request": "launch",
+              "name": "MRS: External GDB launch",
+              "gdbTarget": "localhost:3333"
+            }
+          },
+          {
+            "label": "MRS: External GDB attach",
+            "body": {
+              "type": "mrs-probe",
+              "request": "attach",
+              "name": "MRS: External GDB attach",
+              "gdbTarget": "localhost:3333"
+            }
+          }
+        ]
+      }
+    ],
+    "configuration": {
+      "title": "MRS Flash & Debug",
+      "properties": {
+        "mrsProbe.openocdPath": {
+          "type": "string",
+          "default": "",
+          "description": "Full path to the WCH OpenOCD executable.",
+          "scope": "resource"
+        },
+        "mrsProbe.scriptsPath": {
+          "type": "string",
+          "default": "",
+          "description": "OpenOCD scripts directory.",
+          "scope": "resource"
+        },
+        "mrsProbe.gdbPath": {
+          "type": "string",
+          "default": "",
+          "description": "Full path to the GNU GDB executable matching the selected architecture.",
+          "scope": "resource"
+        },
+        "mrsProbe.configFile": {
+          "type": "string",
+          "default": "",
+          "description": "Full path to an OpenOCD configuration for a custom target or probe.",
+          "scope": "resource"
+        },
+        "mrsProbe.gdbPort": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535,
+          "default": 3333,
+          "description": "Local OpenOCD GDB port.",
+          "scope": "resource"
+        },
+        "mrsProbe.svdFile": {
+          "type": "string",
+          "description": "SVD file for the peripheral viewer. Defaults to the active project chip’s MRS SDK SVD.",
+          "default": "",
+          "scope": "resource"
+        }
+      }
+    }
+  }
+}

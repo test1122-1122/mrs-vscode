@@ -1,0 +1,37 @@
+{
+  "name": "mrs-tools",
+  "displayName": "MRS Tools",
+  "description": "在 VS Code 中分析固件大小、反汇编和栈帧用量，并打开本机 WCH 工具。",
+  "publisher": "mrs-local",
+  "version": "0.1.0",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other"],
+  "main": "./extension.js",
+  "activationEvents": [],
+  "extensionDependencies": ["mrs-local.mrs-project"],
+  "capabilities": { "untrustedWorkspaces": { "supported": false } },
+  "contributes": {
+    "commands": [
+      { "command": "mrsTools.size", "title": "查看固件段大小与最大符号", "category": "MRS" },
+      { "command": "mrsTools.disassemble", "title": "查看 ELF 反汇编", "category": "MRS" },
+      { "command": "mrsTools.stack", "title": "查看函数栈帧用量", "category": "MRS" },
+      { "command": "mrsTools.model", "title": "分析 EdgeAI 模型", "category": "MRS" },
+      { "command": "mrsTools.agent", "title": "在活动工程中打开 WCH Agent", "category": "MRS" },
+      { "command": "mrsTools.vendor", "title": "打开 WCH 工具", "category": "MRS" }
+    ],
+    "views": {
+      "mrs-workbench": [{ "id": "mrsTools.view", "name": "分析与工具" }]
+    },
+    "configuration": {
+      "title": "MRS Tools",
+      "properties": {
+        "mrsTools.binDirectory": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "description": "可选。含同前缀 size、nm、objdump 的 GNU 工具链 bin 目录。默认根据 ELF 的架构查找本机 MRS 工具链。"
+        }
+      }
+    }
+  }
+}

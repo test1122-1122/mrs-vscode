@@ -1,0 +1,59 @@
+{
+  "name": "mrs-project",
+  "displayName": "MRS Project",
+  "description": "Open MounRiver firmware projects and create projects from installed SDK templates.",
+  "version": "0.1.0",
+  "publisher": "mrs-local",
+  "engines": { "vscode": "^1.85.0" },
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished", "onCommand:mrsProject.getActive", "onCommand:mrsProject.getAll"],
+  "contributes": {
+    "commands": [
+      { "command": "mrsProject.open", "title": "Open Project or Solution…", "category": "MRS Project", "icon": "$(folder-opened)" },
+      { "command": "mrsProject.create", "title": "New SDK Project…", "category": "MRS Project", "icon": "$(new-folder)" },
+      { "command": "mrsProject.importKeil", "title": "Import Keil C Project (CH32F103)…", "category": "MRS Project" },
+      { "command": "mrsProject.select", "title": "Select Active Project…", "category": "MRS Project" },
+      { "command": "mrsProject.configuration", "title": "Select Build Configuration…", "category": "MRS Project" },
+      { "command": "mrsProject.properties", "title": "Edit Project Properties…", "category": "MRS Project" },
+      { "command": "mrsProject.refresh", "title": "Refresh Projects", "category": "MRS Project", "icon": "$(refresh)" }
+    ],
+    "viewsContainers": {
+      "activitybar": [{ "id": "mrs-workbench", "title": "MRS Workbench", "icon": "chip.svg" }]
+    },
+    "views": {
+      "mrs-workbench": [{ "id": "mrsProjects", "name": "Projects" }]
+    },
+    "viewsWelcome": [
+      { "view": "mrsProjects", "contents": "[Open Project or Solution…](command:mrsProject.open)\n[New SDK Project…](command:mrsProject.create)" }
+    ],
+    "menus": {
+      "view/title": [
+        { "command": "mrsProject.create", "when": "view == mrsProjects", "group": "navigation@1" },
+        { "command": "mrsProject.open", "when": "view == mrsProjects", "group": "navigation@2" },
+        { "command": "mrsProject.refresh", "when": "view == mrsProjects", "group": "navigation@3" }
+      ],
+      "view/item/context": [
+        { "command": "mrsProject.select", "when": "view == mrsProjects && viewItem == mrsProject", "group": "inline" },
+        { "command": "mrsProject.configuration", "when": "view == mrsProjects && viewItem == mrsProject" },
+        { "command": "mrsProject.properties", "when": "view == mrsProjects && viewItem == mrsProject" }
+      ]
+    },
+    "configuration": {
+      "title": "MRS",
+      "properties": {
+        "mrs.installPath": {
+          "type": "string",
+          "default": "C:\\MounRiver\\MounRiver_Studio3",
+          "scope": "machine",
+          "description": "MounRiver Studio 3 installation directory containing the bundled WCH toolchain and SDK."
+        },
+        "mrsProject.sdkPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Optional directory containing WCH SDK template archives."
+        }
+      }
+    }
+  }
+}
